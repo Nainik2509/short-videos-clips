@@ -7,13 +7,11 @@ frames/
 work/
 *.wav
 *.mp4
-# voice-overs, music and sound effects stay on your computer
+# voice-overs and music stay on your computer
 voice/*
 music/*
-sfx/*
 !voice/.gitkeep
 !music/.gitkeep
-!sfx/.gitkeep
 # local python env / caches
 .venv/
 __pycache__/

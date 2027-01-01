@@ -27,7 +27,7 @@ def main() -> int:
     p.add_argument("slug", help="folder and composition name: lower-case letters, numbers, dashes")
     p.add_argument("--title", help="story title (default: the slug)")
     p.add_argument("--hook", default="TODO: the question the reel opens with")
-    p.add_argument("--language", choices=LANGUAGES, default="hinglish")
+    p.add_argument("--language", choices=LANGUAGES, default="english")
     p.add_argument("--style", choices=STYLES, default="flat")
     p.add_argument("--series", default="")
     p.add_argument("--part", type=int, default=1)

@@ -2,7 +2,7 @@
 
 **Series:** Pinku and Dadi (Cartoon) · **Part:** 2 · **Language:** english · **Style:** flat
 
-> Status: APPROVED by the user on 2026-11-16 (see channel/next-reels.md).
+> Status: APPROVED by the user on 2026-11-16.
 
 ## Sources and fact check
 1. Caltech/IPAC Cool Cosmos, "Why does the Moon follow me when I move?", https://coolcosmos.ipac.caltech.edu/ask/177-Why-does-the-Moon-follow-me-when-I-move-

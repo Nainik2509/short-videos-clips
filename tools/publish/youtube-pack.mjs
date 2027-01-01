@@ -17,15 +17,17 @@ const story = JSON.parse(fs.readFileSync(storyPath, 'utf8'));
 
 const hindi = story.language === 'hindi';
 const partWord = hindi ? 'भाग' : 'Part';
-const title = story.hook.length > 70 ? `${story.hook.slice(0, 67).trimEnd()}...` : story.hook;
+// The title is the searched question, uncut: YouTube allows 100 characters.
+const title = story.hook;
+if (title.length > 100) die(`hook is ${title.length} characters; a YouTube title allows 100. Shorten "hook" in story.json.`);
+const english = story.language === 'english';
 const series = story.series ? `${story.series}${story.part ? ` · ${partWord} ${story.part}` : ''}` : '';
-const langTag = {hindi: '#हिंदी', hinglish: '#Hinglish', english: '#English', other: ''}[story.language] ?? '';
-const seriesTag = story.series ? `#${story.series.replace(/[^\p{L}\p{N}]+/gu, '')}` : '';
-const hashtags = [seriesTag, langTag, '#Kahani', '#Shorts'].filter(Boolean).slice(0, 5).join(' ');
+const langTag = {hindi: '#हिंदी', hinglish: '#Hinglish', other: ''}[story.language] ?? '';
+const seriesTag = story.series ? `#${story.series.replace(/[^\p{L}\p{M}\p{N}]+/gu, '')}` : '';
+const hashtags = [seriesTag, ...(english ? [] : [langTag, '#Kahani']), '#Shorts'].filter(Boolean).join(' ');
 const videoLanguage = {hindi: 'Hindi', hinglish: 'Hindi', english: 'English', other: '(your language)'}[story.language];
-const next = story.part ? story.part + 1 : null;
 // Every public text is English + the story's language, so the channel reads well worldwide.
-const bilingual = story.language !== 'english';
+const bilingual = !english;
 
 const text = `# YouTube upload pack: ${story.title}
 
@@ -51,19 +53,24 @@ ${hashtags}
 - Visibility: Private first, then Scheduled (same time every day)
 - Audience: decide honestly: made for kids or not (a cartoon is not automatically made for kids)
 - Content-label questions (altered or synthetic content, made for kids): answer accurately for this video
-- Tags (optional, low impact): ${story.hook.replace(/[?।!.,]/g, '').split(/\s+/).slice(0, 4).join(', ')}
+- Tags (optional, low impact): <the searched question and 2 or 3 close wordings of it>
 
 ## Pinned comment
-${next ? `Kal: ${partWord} ${next}. Aap kya sochte hain: <ask a question about this story>?` : '<Ask the audience a question about this reel, or tease the next one>'}
+<Optional. Only a real question this story raises, written and posted by the owner. No fixed teaser or "Comment 1 or 2".>
 
 ## Before you publish
 - [ ] Watched on a phone, with sound and without
-- [ ] The question is on screen and spoken in the first 2 seconds
+- [ ] Frame 0 shows the surprise itself, readable with sound off
+- [ ] One searched question (YouTube suggestions, Studio Research tab) is in the title, first description line, first 3 s of narration and subtitles
+- [ ] Story built from MASTER-PROMPT.md; exactly one CTA, matched to the reel goal
+- [ ] OWNER LINE is in the film
+- [ ] The owner watched the whole film
+- [ ] Ending and structure differ from the last two films
 - [ ] Names and places spelled right in the captions
 - [ ] Facts match the sources listed in script.md (facts channel) or a well-known retelling (kahani)
 - [ ] Deities (if any) shown calm and respectful
 - [ ] Music is licensed; credit is in the description
-- [ ] Added to the series playlist; next 5 Shorts already scheduled
+- [ ] Added to a playlist; scheduled for 18:00 or 20:00 IST
 `;
 const out = path.join(dir, 'youtube.md');
 fs.writeFileSync(out, text);

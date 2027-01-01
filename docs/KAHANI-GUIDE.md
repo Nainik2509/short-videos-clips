@@ -1,5 +1,7 @@
 # Animated kahani reels: step-by-step guide
 
+> **2026-12-05:** kahani and mythology reels are paused for the Doodle Story Tales channel (lane: English why-stories only, see the [channel rules in CLAUDE.md](../CLAUDE.md)). This guide stays for using the studio elsewhere. The "Next" beat and fixed series endings below do not apply to channel Shorts.
+
 How to make a vertical animated reel in **Hinglish, Hindi, English or another language**: one line to Claude in,
 a finished video out. Adapted from the "Animated kahani reels with Claude" guide. Everything is drawn in code.
 

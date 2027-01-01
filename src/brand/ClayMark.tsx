@@ -10,7 +10,6 @@ import {Easing, interpolate} from 'remotion';
  *   seconds        idle motion (spark bob, orb float, twinkle)
  *   background     paint the aurora avatar tile behind the mark (profile picture)
  */
-export const INK = '#0E0A33';
 export const CREAM = '#FFF4DE';
 export const MARIGOLD = '#FFC93C';
 const SAFFRON = '#FF8A1F';

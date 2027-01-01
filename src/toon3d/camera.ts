@@ -27,15 +27,3 @@ export const cameraAt = (from: Move, to: Move, u: number): Cam => {
     roll: lerp(from.roll ?? 0, to.roll ?? 0, k),
   };
 };
-
-/** a move that holds `pos` and drifts the look point: for "tilt down from a sign" style shots */
-export const tilt = (pos: V3, lookA: V3, lookB: V3, fov = DEFAULT_FOV): [Move, Move] => [
-  {pos, look: lookA, fov},
-  {pos, look: lookB, fov},
-];
-
-/** a slow push toward `look`: ends at `k` times the start distance (k < 1 = closer) */
-export const push = (pos: V3, look: V3, k: number, fov = DEFAULT_FOV, roll = 0): [Move, Move] => [
-  {pos, look, fov, roll},
-  {pos: lerp3(look, pos, k), look, fov, roll},
-];

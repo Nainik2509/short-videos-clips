@@ -52,14 +52,21 @@ export const probeSeconds = (file) => {
 export const hasAudio = (file) =>
   spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', file], {encoding: 'utf8'}).stdout.trim() !== '';
 
+/** dB of gain that brings a file's sound to -14 LUFS. */
+export const loudnessGain = (input) => {
+  const measure = spawnSync('ffmpeg', ['-nostats', '-i', input, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], {encoding: 'utf8'});
+  const block = measure.stderr.match(/\{[^{}]*\}/g)?.at(-1);
+  if (!block) die(`could not measure the loudness of ${input}.`);
+  return (-14 - Number(JSON.parse(block).input_i)).toFixed(2);
+};
+
+/** ffmpeg filter that applies that gain, then limits peaks to -1.5 dBFS (room for the AAC encoder). */
+export const masterFilter = (input) => `volume=${loudnessGain(input)}dB,alimiter=limit=0.84:level=disabled`;
+
 /**
  * Sets the sound of a video to about -14 LUFS with peaks under -1.5 dBFS (a measured gain plus a limiter).
  * The picture is copied untouched.
  */
 export const normalizeLoudness = (input, output) => {
-  const measure = spawnSync('ffmpeg', ['-nostats', '-i', input, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], {encoding: 'utf8'});
-  const block = measure.stderr.match(/\{[^{}]*\}/g)?.at(-1);
-  if (!block) die(`could not measure the loudness of ${input}.`);
-  const gain = (-14 - Number(JSON.parse(block).input_i)).toFixed(2);
-  run('ffmpeg', ['-v', 'error', '-y', '-i', input, '-af', `volume=${gain}dB,alimiter=limit=0.84:level=disabled`, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', output]);
+  run('ffmpeg', ['-v', 'error', '-y', '-i', input, '-af', masterFilter(input), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', output]);
 };

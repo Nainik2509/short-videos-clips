@@ -5,24 +5,26 @@ description: Make an English "Stick Tales" Short (25-45 s, 1080x1920) - a true s
 
 # Stick Tales Short (English, stick-figure true stories)
 
+**Channel rules come first:** see "Doodle Story Tales channel rules" at the top of [CLAUDE.md](../../../CLAUDE.md). They win over anything below.
+
 Inspired by @thesticktales3000 (English Shorts: "Why Are School Buses ALWAYS Yellow?", "He Forgot His Wallet and Changed How the World Pays").
 **Borrow the pattern, never the content**: no copied topics, scripts, footage, voice, mascot or layout. Our cast is **Sticky** (blue beanie, orange vest).
 Series rules live in `channel/series.md` (section 4); topics in `channel/backlog.md` ("Stick Tales").
 
 ## Steps (same gates as every reel in this studio)
 1. **Pick a topic** from the backlog. Find **2 independent reliable sources** first; no sources, no script. Note them in `stories/<slug>/script.md` under "Sources and fact check".
-2. **Create:** `npm run new-story -- <slug> --title "..." --hook "<question>" --language english --style stickTales --series "Stick Tales" --part <n>`
-3. **Script (65-110 words, show it and wait for OK):** hook question (0-2 s) -> setup (2 sentences) -> surprise -> real reason -> one-line takeaway -> "Next: ..." teaser. One idea per sentence, short words, spoken English. 6-9 lines, one picture per line, in `script.md` and `voice.txt`.
+2. **Create:** `npm run new-story -- <slug> --title "..." --hook "<question>" --language english --style stickTales --series "Doodle Whys"`
+3. **Script (65-110 words, show it and wait for OK):** hook question (0-2 s) -> setup (2 sentences) -> surprise -> real reason -> an ending that adds something new (no "Next:" teaser). One idea per sentence, short words, spoken English. 6-9 lines, one picture per line, in `script.md` and `voice.txt`.
 4. **Voice:** user-recorded or generated English voice into `voice/<slug>.mp3`. Fast, friendly, a beat before the reveal.
 5. **Timings:** `npm run timings -- voice/<slug>.mp3 --script stories/<slug>/voice.txt --language en --out stories/<slug>/timings.json`
 6. **Scenes** in `story.json` (`language: english`, 4 words at a time). Visual rhythm: a new picture every 2-3 s, big hook text in the first scene, labelled arrows, simple props, maps, pop-in objects.
 7. **Storyboard** (`npm run storyboard -- <slug>`), apply notes, then `npm run finish -- <slug> --music music/<track>.mp3`.
-8. `npm run youtube -- <slug>`; for this series write the description, hashtags and `captions-en.srt` in **English only**. Upload playlist: *Stick Tales (English)*. Post at 21:30 IST.
+8. `npm run youtube -- <slug>`; for this series write the description, hashtags and `captions-en.srt` in **English only**. Upload playlist: *Stick Tales (English)*. Post at 18:00 or 20:00 IST, only after the owner has watched it.
 
 ## 3D direction (decided 2026-11-16)
-New Stick Tales reels use the **3D look**: stick characters in a painted 3D set via `src/toon3d` and `.claude/skills/cartoon-3d-short`. Follow "3D Stick Tales" in `docs/research/STYLE.md` (rhythm checklist, script shapes, cast, sets, palette). For this series the 3D skill's "no captions or labels" rule is overridden: use 1-3 word captions plus pop-in labels. The flat SVG look below is only for quick tests.
+New Stick Tales reels use the **3D look**: stick characters in a painted 3D set via `src/toon3d` (see "3D reels" in CLAUDE.md). Follow "3D Stick Tales" in `docs/research/STYLE.md` (rhythm checklist, script shapes, cast, sets, palette). For this series use 1-3 word captions plus pop-in labels. The flat SVG look below is only for quick tests.
 
-## Serialized parts (added 2026-11-17)
+## Serialized parts (added 2026-11-17; paused for the channel 2026-12-05)
 For a multi-part run, add a "PART N" header with a gold series line in the first second, a day or step counter, status cards for numbers, and end every part on a cliffhanger title. Details and the two pacing modes (fast list, slow story): "Combined takeaways" in `docs/research/STYLE.md`; sub-style 9 in `docs/research/STYLES-LIBRARY.md`.
 
 ## Cinematic mode (added 2026-11-17)

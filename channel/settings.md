@@ -1,5 +1,7 @@
 # Channel settings pack (English · हिन्दी · Hinglish, built for a global audience)
 
+> **2026-12-05:** channel lane and slots changed. The [channel rules in CLAUDE.md](../CLAUDE.md) win; anything below about other lanes, older slots or weekly rhythm is history.
+
 Copy-paste texts and the exact Studio settings for **Doodle Story Tales** (`@DoodleStoryTalesOfficial`).
 Re-made 2026-11-16 after studying @thesticktales3000 (pattern only: what they do well, none of their text, topics or mascot).
 
@@ -42,7 +44,7 @@ Rules that keep this from confusing viewers or YouTube:
 - **One language per video.** Never mix English and Hindi narration in one Short. The Short's *own* language is set in upload settings.
 - One playlist per series (below). The channel page stays a clean shelf, not a mixed pile.
 - Every video still carries **English text** (title or first description line) and an **English subtitle track**, so a global viewer can follow a Hindi story.
-- Suggested weekly mix once you can keep up: 3 English, 2 Hindi/Hinglish Facts or Kahani, 1 Cartoon. Fixed daily slot (calendar.md).
+- Suggested weekly mix once you can keep up: 3 English, 2 Hindi/Hinglish Facts or Kahani, 1 Cartoon. Fixed daily slot.
 
 ## Studio → Customisation → Profile
 

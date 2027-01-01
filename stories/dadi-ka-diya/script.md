@@ -2,7 +2,7 @@
 
 **Series:** Pinku aur Dadi (Cartoon) · **Part:** 1 · **Language:** hinglish · **Style:** paperCutout
 
-> Status: APPROVED by the user on 2026-11-16 (see channel/next-reels.md).
+> Status: APPROVED by the user on 2026-11-16.
 
 ## Sources and fact check
 1. Original story (no sources needed).

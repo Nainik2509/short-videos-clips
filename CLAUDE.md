@@ -1,5 +1,24 @@
 # Animated Story Studio
 
+## Doodle Story Tales channel rules (2026-12-05, read first)
+
+These are the only copy in this repo; other docs point here. Full rules (sibling folder, not in this repo): `../claude-shorts-animation-refined/claude-animated-shorts-main/GROWTH-RULES.md`. They win over anything older in this file for @DoodleStoryTalesOfficial.
+
+- **Lane:** English why-stories only (true stories, how/why questions). English and Hindi subtitles. Hindi/Hinglish Facts, Kahani, mythology, Cartoon, riddle, news and numbered-series formats are paused for this channel.
+- **Cadence:** 2 Shorts a day, 18:00 and 20:00 IST. A slot stays empty rather than take a film that fails the gate.
+- **Frame 0:** the danger, surprise or rule itself, large and readable with sound off. No waving or standing character, no abstract macro.
+- **Value:** one thing the viewer can use, learn or laugh at.
+- **Fingerprint:** an `OWNER LINE:` in the script, in the owner's own words. Ask for it; never invent it.
+- **Not a copy, not a template:** own angle and staging; hook, structure and ending differ from the last two films. No fixed "Comment 1 or 2" or "Next: ..." ending.
+- **Facts verified, sources linked. The owner watches the film before it is scheduled.**
+- **Packaging:** title and cover earn the click; searched words are in the title and spoken. Tags and hashtags are minor.
+- **After 48 h:** read stayed-to-watch, then average percentage viewed. Never delete and re-upload.
+- **Never automate** likes, hearts, comments, replies or subscriptions. Draft text for the owner to post.
+- **Master prompt (every new story):** `../claude-shorts-animation-refined/claude-animated-shorts-main/MASTER-PROMPT.md`: inputs, score 10 audience problems, pick one angle, text and verbal hook, Hook/Value/Solution/CTA, one CTA matched to Follow, Comment or Save.
+- **YouTube SEO:** one searched question in the title, first description line, first 3 s of narration and subtitles; method in `../claude-shorts-animation-refined/claude-animated-shorts-main/GROWTH-RULES.md` section 3a. YouTube only.
+- **Craft card:** fill `../claude-shorts-animation-refined/claude-animated-shorts-main/CRAFT-CARD.md` in every script and run `python3 ../claude-shorts-animation-refined/claude-animated-shorts-main/templates/qa/script_gate.py <script.md>` before production.
+- **Visual toolkits:** `lemo-opuscar` (99 styles), `pixelfx` (pixel effects), `video-shotcraft` (shot cards). Read `../claude-shorts-animation-refined/claude-animated-shorts-main/VISUAL-TOOLKITS.md` before using them; script gate still comes first.
+
 Vertical animated story reels (**1080×1920, 30 fps**) built with Remotion + TypeScript, in
 **Hinglish, Hindi, English or any other language**, for kahani (mythology, folk tales, moral stories)
 and any other animated reel (facts, explainers, daily series). Characters and scenery are SVG drawn in
@@ -28,8 +47,8 @@ Human guides: [docs/KAHANI-GUIDE.md](docs/KAHANI-GUIDE.md) (stories), [docs/EDIT
 4. **Captions stay inside the safe zone.** Use `<Captions>` (it sits on the safe-zone floor). `SAFE` in
    `src/lib/theme.ts`: 220 px top, 440 px bottom, 80 px left, 140 px right. Storyboard stills draw the guide.
 5. Every video is 1080×1920 @ 30 fps. Never register another video size. The only exceptions are the channel-art *stills* in `src/brand` (LogoMark 800×800, ChannelBanner 2560×1440).
-6. **Open with a question.** The first line is a question or a surprise, never a greeting. Answer it
-   at the end, then one line that sets up the next part. 45–90 s, calm storyteller voice.
+6. **Open on the surprise.** The first line is a question or a surprise, never a greeting, and frame 0 shows it. Answer it, then end on
+   something new. No fixed teaser or comment line. Channel Shorts: 30–60 s.
 7. **Be faithful and honest.** Follow a well-known retelling; call a folk version a folk version in
    the caption. Do not copy another page's characters, drawings, voice or script. Use music we have the
    rights to. Answer each platform's content-label questions accurately.
@@ -58,7 +77,7 @@ Always write Hindi names the same way (Hanuman, Lakshman, Sanjeevani): keep a sp
 stories/<slug>/    story.json (the reel), script.md, voice.txt, storyboard.md, caption.md, timings.json
 stories/registry.ts  every story that shows up in Remotion (npm run new-story edits it)
 stories/_template/   what `npm run new-story` copies
-voice/ music/ sfx/   audio inputs, named <slug>.mp3 (git-ignored)
+voice/ music/        audio inputs, named <slug>.mp3 (git-ignored)
 out/                 renders, storyboard sheets, finals (git-ignored)
 src/
   lib/        theme (size, fps, SAFE), palettes, languages, Captions, SvgLayer
@@ -78,12 +97,12 @@ tools/        scripts, grouped by job (each reads shared helpers from tools/shar
 docs/         KAHANI-GUIDE.md, EDIT-YOUR-FOOTAGE.md, CHANNEL-PLAYBOOK.md
   research/   STYLE.md (channel studies, house style), STYLES-LIBRARY.md, STYLE.template.md (tracked in git)
 brand/        logo-icon.png (profile picture), channel-banner.png, logo-sting.mp4 (animated logo), made by `npm run brand`
-channel/      series.md (Facts, Kahani, Cartoon), backlog.md (topics + status), calendar.md (weekly rhythm, first 30 days)
+channel/      series.md (the four series), backlog.md (topics + status), settings.md (channel texts and Studio settings)
 raw-footage/  your original clips (never modified or deleted by Claude; git-ignored)
 references/   downloaded reference videos only: frames, transcripts (git-ignored; the notes live in docs/research/)
 exports/      finished edits: <name>-final.mp4, -qc.jpg (git-ignored)
 work/<name>/  edit.json (settings), cut.mp4, timings.json for an edit (git-ignored)
-.claude/skills/  cartoon-3d-short (the template the toon3d engine was adapted from), stick-tales-short (English stick-figure Shorts)
+.claude/skills/  stick-tales-short (English stick-figure Shorts)
 ```
 
 ## How a reel is made (always in this order)
@@ -141,7 +160,7 @@ Styles recolour looks automatically (e.g. glowLine turns everyone black with a c
 ## Editing your own footage
 
 The 5 tools: **Remotion** (`src/edit/EditReel.tsx`, builds video and graphics from code), **Hyperframes** (HeyGen's HTML-to-video
-tool, installed: `npx hyperframes`; use it when a graphic is easier as HTML/CSS), **FFmpeg** (cuts and exports), **Whisper**
+tool, run on demand: `npx hyperframes`; use it when a graphic is easier as HTML/CSS), **FFmpeg** (cuts and exports), **Whisper**
 (`tools/story/timings.py`, captions), **yt-dlp** (`npm run refs`, pulls reference videos).
 
 1. **Learn the style.** The user gives 3–5 links of videos they love: `npm run refs -- <link> <link> ...` downloads each into
@@ -173,7 +192,7 @@ Never ship someone else's sets, characters or script: our cast is Sticky plus on
 
 ### My edit style
 **3D Stick Tales** (from the @thesticktales3000 study, full notes in `docs/research/STYLE.md`): 2D bean-head stick characters standing in a
-painted 3D set (three.js, `src/toon3d`, see `.claude/skills/cartoon-3d-short`), ink outlines, warm gold for home/good and cool navy for
+painted 3D set (three.js, `src/toon3d`), ink outlines, warm gold for home/good and cool navy for
 strict/foreign, a cut every ~2 s with a constantly moving camera, one prop per idea (price tag, gauge, crowd, relief map, red X / green tick),
 pop-in labels for numbers, places and years, 1–3 word bold captions with the key word in Marigold. Hook is a question or bold claim in line 1;
 shapes: numbered list, contrast twist, myth-bust, scale shock, quiz close. 12–40 s, ~3 words/s. Our own cast (Sticky + one-off figures), sets,
@@ -245,6 +264,7 @@ npm run youtube -- <slug>                       # YouTube title, description, ha
 npm run brand [-- logo|banner|sting|watermark]  # re-render brand/: profile picture, banner, animated logo sting, 300x300 video watermark
 npm run studio                                  # live preview
 npm run typecheck
+npm run check                                    # typecheck + syntax check of every tool script
 ```
 
 Python for timings lives in `~/.venvs/whisper` (Python 3.12, `tools/requirements.txt`; `av` is pinned to 16.x because newer
