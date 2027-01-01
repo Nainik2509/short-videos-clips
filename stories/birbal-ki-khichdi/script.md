@@ -2,7 +2,7 @@
 
 **Series:** Dadi ki Kahaniyan (Kahani) · **Part:** 1 · **Language:** hinglish · **Style:** madhubani
 
-> Status: APPROVED by the user on 2026-11-16 (see channel/next-reels.md).
+> Status: APPROVED by the user on 2026-11-16.
 
 ## Sources and fact check
 1. USC Folklore, "Akbar and Birbal: Kichri Story", https://folklore.usc.edu/?p=25145

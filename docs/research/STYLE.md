@@ -79,7 +79,7 @@ What the winners share is below. Local copies: `references/<id>/` (frames.jpg + 
 
 ### Our version: "3D Stick Tales" (house style, decided 2026-11-16)
 Borrowed *patterns*; ours are the cast, sets, palette, wording and voice.
-- **Engine:** the `toon3d` stack in `src/toon3d` (three.js inside Remotion, ink outlines, depth blur, glow), as proven in `.claude/skills/cartoon-3d-short`. Not the flat SVG `stickTales` style any more for new reels; the SVG stick rig stays for quick tests.
+- **Engine:** the `toon3d` stack in `src/toon3d` (three.js inside Remotion, ink outlines, depth blur, glow). Not the flat SVG `stickTales` style any more for new reels; the SVG stick rig stays for quick tests.
 - **Our cast (never theirs):** **Sticky** (narrator: blue beanie, orange vest, round white head) plus one-off stick figures with a different hat or hair each, shown at 1/4 to 1/2 frame height. No caricatures of real people or politicians; gifts, laws and companies are shown with generic figures and labelled signs.
 - **Our sets:** a library of 5 to 8 reusable 3D sets built once and reused across the series: bazaar street, museum hall, rooftop at night, ghat/river, royal court, living room with TV, relief-map table, school/bus stop.
 - **Our palette:** Midnight Ink `#17124A`, Saffron `#FF8A1F`, Marigold `#FFC93C`, Teal `#2EC4B6`, Paper `#FFF4DE`, same as the channel brand. Warm = good/home, cool = strict/foreign, purple night = drama.

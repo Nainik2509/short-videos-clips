@@ -4,6 +4,19 @@
 
 > Status: DRAFT. Not approved. Do not build scenes until this script is approved.
 
+## Master prompt (fill first; see MASTER-PROMPT.md)
+- Niche:
+- Target audience:
+- Raw idea:
+- Reel goal: <Follow | Comment | Save>
+- Top problem and score:
+- Viral angle:
+- Text hook:
+- Verbal hook:
+- CTA:
+
+Script order: Hook, Value, Solution, CTA.
+
 ## The 7 beats
 
 | Beat | Seconds | What it does | Spoken line (also in `voice.txt`) | What we see |
@@ -14,13 +27,35 @@
 | 4 Turn | 15–25 | The surprise or the visitor. | | |
 | 5 Choice | 25–35 | What the hero decides. | | |
 | 6 Answer | 35–42 | The answer to the question. | | |
-| 7 Next | last 3 | One line that pulls to the next part. | | |
+| 7 New twist | last 3 | Something new, then one CTA matched to the reel goal. | | |
+
+## Narration
+1. 
 
 ## Sources and fact check (facts and history stories: required)
 1. <source 1: title, publisher/site, link>
 2. <source 2, independent of the first>
 - [ ] Every number, date and name matches both sources (or is marked "माना जाता है" / "reportedly")
 - [ ] Nothing here is a rumour presented as fact
+
+## Craft card
+- Viewer and why they care:
+- Feeling, and the moment they recognise:
+- Hook options (3):
+  1.
+  2.
+  3.
+- Chosen hook:
+- Open question:
+- Answered at line:
+- Conflict or obstacle:
+- Pattern changes (time or line: what changes):
+- Viewer takes away:
+- Differs from existing videos and our last two films by:
+- Description adds:
+- OWNER LINE:
+- [ ] Pacing watch-through done
+- [ ] Owner watched the finished film
 
 ## Voice rules
 Short sentences. A calm storyteller. No "aaj hum...". Mark pauses with "..." before the twist.

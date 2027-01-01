@@ -1,5 +1,7 @@
 # The four series
 
+> **2026-12-05:** channel lane and slots changed. The [channel rules in CLAUDE.md](../CLAUDE.md) win; anything below about other lanes, older slots or weekly rhythm is history.
+
 One channel, four series (Facts, Kahani and Cartoon in Hindi/Hinglish, plus **Stick Tales** in English). Each has its own look, length and promise, so viewers know what they will get.
 Keep them in separate **playlists** and give each its own **opening pattern**.
 

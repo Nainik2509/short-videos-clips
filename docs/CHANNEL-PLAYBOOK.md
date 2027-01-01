@@ -1,5 +1,7 @@
 # New YouTube Shorts channel: playbook and best practices
 
+**Channel rules come first:** see "Doodle Story Tales channel rules" at the top of [CLAUDE.md](../CLAUDE.md). They win over anything below.
+
 A second channel, separate from your existing one, for four kinds of animated Shorts made in this studio:
 
 | Series | What it is | Made with |
@@ -10,7 +12,6 @@ A second channel, separate from your existing one, for four kinds of animated Sh
 | **Stick Tales** (English stick-figure true stories and "why" explainers) | 25–45 s, English only, own cast (Sticky) | `story.json` (`language: english`); see `.claude/skills/stick-tales-short` |
 
 Details of each series: [channel/series.md](../channel/series.md). Topics ready to go: [channel/backlog.md](../channel/backlog.md).
-Weekly rhythm and the first 30 days: [channel/calendar.md](../channel/calendar.md).
 
 **What I can and cannot do:** this studio prepares everything (scripts, videos, titles, descriptions, hashtags). Creating the
 channel, choosing the handle, uploading and answering YouTube's questions are done by you in your own Google account.

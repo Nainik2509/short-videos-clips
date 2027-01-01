@@ -1,95 +1,104 @@
-# Animated Story Studio
+# Animated Story Studio: make vertical animated Shorts and Reels with code
 
-By **Nainik Mehta**. Make vertical (1080×1920, 30 fps) animated reels in **Hinglish, Hindi, English or any other language**:
-kahani (mythology, folk tales, moral stories) or any other animated reel. Characters and scenery are SVG drawn in code with
-Remotion + TypeScript, so a series always looks the same, and a new reel is mostly a script and a voice-over.
+Animated Story Studio is an open-source studio for 1080×1920, 30 fps story videos (YouTube Shorts, Instagram Reels),
+built with [Remotion](https://www.remotion.dev/) and TypeScript. You write a script and add a voice-over; characters,
+scenery and captions are drawn in code (SVG, or 3D with three.js), so every part of a series looks the same.
+It works in English, Hindi, Hinglish and other Indian languages. By **Nainik Mehta**.
 
-- **How the studio works and its rules:** [CLAUDE.md](CLAUDE.md) (Claude reads this automatically)
-- **Step-by-step guide for creators:** [docs/KAHANI-GUIDE.md](docs/KAHANI-GUIDE.md)
+## What can it make?
 
-## What you get
-
-| | |
+| Reel type | How it works |
 |---|---|
-| Story engine | `story.json` scenes that follow your voice-over word by word |
-| Captions | 3–4 words at a time, spoken word highlighted, always inside the Instagram safe zone |
-| Languages | Hinglish, Hindi (Devanagari), English, other Indian languages |
-| Character rig | One SVG character that walks, waves, blinks and breathes; re-colour and re-dress it for anyone |
-| Scene parts | Sky, stars, sun, moon, 3 hill layers, clouds, trees, diyas, sparks, petals |
-| 5 styles | Flat, paper cut-out, Madhubani, glow line, Stick Tales |
-| Export | `final.mp4` (H.264, about -14 LUFS), contact sheet to check it, cover image |
+| Animated story (folk tale, mythology, moral story, facts, explainer) | `story.json` scenes that follow your voice-over word by word |
+| 3D stick-figure story | Same story files with `"renderer": "toon3d"`: painted 3D sets, ink outlines, moving camera |
+| Your own footage | Dead air cut; hook, captions and music added |
 
-## Edit your own footage too
+Every reel gets captions inside a safe zone, audio at about -14 LUFS, an H.264 MP4, a contact sheet and a cover image.
+Styles: flat, paper cut-out, Madhubani, glow line and Stick Tales.
 
-Drop a clip into `raw-footage/` and run `npm run edit -- raw-footage/clip.mp4 --hook "..." --music music/track.mp3`:
-dead air is cut, a hook, captions and music are added, and the sound is set to about -14 LUFS. Change anything (bigger hook,
-quieter music) by re-running with a flag; the cut and transcript are reused. Pull reference videos you love with
-`npm run refs -- <link>` ("inspired by, not a copy"). Guide: [docs/EDIT-YOUR-FOOTAGE.md](docs/EDIT-YOUR-FOOTAGE.md).
-
-## Run a YouTube Shorts channel with it
-
-Three series (Facts, Kahani, Cartoon), a topic backlog, a weekly calendar and upload best practices:
-[docs/CHANNEL-PLAYBOOK.md](docs/CHANNEL-PLAYBOOK.md) · [channel/series.md](channel/series.md) · [channel/backlog.md](channel/backlog.md) · [channel/calendar.md](channel/calendar.md).
-`npm run youtube -- <slug>` writes the title, description, hashtags and checklist for each upload.
-
-## Requirements
+## What do I need?
 
 | Tool | Version | Used for |
 |---|---|---|
 | Node.js | 20+ | Remotion |
-| Google Chrome / Chromium | recent | rendering (Remotion downloads its own if needed) |
 | ffmpeg | recent | cutting, audio mixing, exports |
-| yt-dlp | recent | pulling reference videos (`brew install yt-dlp`) |
-| Python | 3.10+ | word timings |
+| Python | 3.10+ | word timings (faster-whisper) |
+| yt-dlp | recent | optional: pulling reference videos |
+
+Remotion downloads its own headless browser if it needs one.
 
 ```bash
 npm install
 python3.12 -m venv ~/.venvs/whisper
-~/.venvs/whisper/bin/pip install -r tools/requirements.txt   # faster-whisper for word timings
+~/.venvs/whisper/bin/pip install -r tools/requirements.txt
+npm run studio   # preview every example story
 ```
 
-## Make a reel
+## How do I make a reel?
 
 ```bash
-npm run new-story -- dadi-ka-diya --title "Dadi ka diya" --hook "Dadi roz sham ko diya kyun jalati thi?" \
-    --language hinglish --style paperCutout --series "Dadi ki kahaniyan" --part 1
-# write script.md + voice.txt (get the script approved), record voice/dadi-ka-diya.mp3, then:
-npm run timings -- voice/dadi-ka-diya.mp3 --script stories/dadi-ka-diya/voice.txt --language hi --out stories/dadi-ka-diya/timings.json
-# fill in stories/dadi-ka-diya/story.json, then:
-npm run storyboard -- dadi-ka-diya                 # one still per scene -> out/dadi-ka-diya-storyboard.jpg
-npm run finish -- dadi-ka-diya --music music/track.mp3   # final.mp4 + qc.jpg + cover.jpg
+npm run new-story -- my-story --title "My story" --hook "Why does the moon follow our car?" \
+    --language english --style paperCutout
+# Write stories/my-story/script.md and voice.txt, then record voice/my-story.mp3.
+npm run timings -- voice/my-story.mp3 --script stories/my-story/voice.txt --language en --out stories/my-story/timings.json
+# Fill in stories/my-story/story.json.
+npm run storyboard -- my-story                          # one still per scene: check before rendering
+npm run finish -- my-story --music music/track.mp3      # final.mp4, qc.jpg, cover.jpg
 ```
 
-A finished example is included: `sailing-stones` (a 22 s Hindi Facts Short). `npm run studio` previews any story live.
+The repository ships finished story folders in [stories/](stories/); start with `sailing-stones`. Voice-overs and music
+are not included.
+
+## Can I edit my own video clip?
+
+Yes. Put it in `raw-footage/` and run:
+
+```bash
+npm run edit -- raw-footage/clip.mp4 --hook "Your first line" --music music/track.mp3
+```
+
+Re-run with flags to change the hook size, captions or music volume. See [docs/EDIT-YOUR-FOOTAGE.md](docs/EDIT-YOUR-FOOTAGE.md).
+
+## Do I need Claude or an AI video generator?
+
+No. Every picture is drawn by code in this repository, and every step above is a plain `npm` command.
+[CLAUDE.md](CLAUDE.md) holds the studio rules, so [Claude Code](https://claude.com/claude-code) can run the same steps with you.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `npm run new-story -- <slug> ...` | Create a story folder from the template and register it |
-| `npm run timings -- <voice> --script <voice.txt> --out <timings.json>` | Voice-over → every word with start/end time (captions use your script's words) |
-| `npm run storyboard -- <slug>` | One still per scene, tiled into a sheet; the check before any full render |
-| `npm run finish -- <slug> [--music file]` | Render, mix voice + music, export final, QC sheet and cover |
-| `npm run brand` | Render the channel logo, banner and animated logo sting into `brand/` |
-| `npm run youtube -- <slug>` | YouTube title, description, hashtags and pre-publish checklist |
-| `npm run edit -- raw-footage/<clip> ...` | Your footage: cut dead air, hook, captions, music, export |
+| `npm run timings -- <voice> --script <voice.txt> --out <timings.json>` | Time every word of your script against the voice-over |
+| `npm run storyboard -- <slug>` | One still per scene, tiled into a sheet |
+| `npm run finish -- <slug> [--music file]` | Render, mix, export |
+| `npm run youtube -- <slug>` | YouTube title, description, hashtags and checklist |
+| `npm run edit -- raw-footage/<clip> ...` | Edit your own footage |
 | `npm run refs -- <link>` | Download and analyse reference videos |
+| `npm run still3d -- <slug> <frames>` | Debug stills of a 3D story |
+| `npm run brand` | Render the channel logo, banner and logo sting |
 | `npm run studio` | Live preview |
-| `npm run typecheck` | TypeScript check (also flags unused code) |
+| `npm run check` | Type check and tool syntax check |
 
 ## Project layout
 
 ```
-stories/<slug>/    story.json, script.md, voice.txt, storyboard.md, caption.md, timings.json
-stories/registry.ts  stories shown in Remotion      stories/_template/  what new-story copies
-voice/ music/ sfx/   audio inputs (git-ignored)     out/  renders and sheets (git-ignored)
-raw-footage/ references/ exports/   your clips, reference videos, finished edits (git-ignored)
-src/  lib (size, safe zone, languages, captions) · rig (character) · scenery · styles · story (the reel engine)
-brand/  logo, banner, animated sting (made by npm run brand)
-tools/  new_story.py · timings.py · storyboard.mjs · finish.mjs · edit.mjs · refs.mjs · youtube-pack.mjs · brand.mjs
-channel/  series, backlog, calendar        docs/   KAHANI-GUIDE · EDIT-YOUR-FOOTAGE · CHANNEL-PLAYBOOK
+stories/<slug>/   story.json, script.md, voice.txt, timings.json, captions, upload text
+src/              story (engine), rig, scenery, styles, toon3d + videos (3D), edit, brand, lib
+tools/            story/ (timings, storyboard, finish)  footage/ (edit, refs)  publish/ (youtube, brand)
+docs/  channel/   guides and research; YouTube channel series, topics and settings
+voice/ music/     your audio (git-ignored)
 ```
 
-## Licence
+## Guides
 
-MIT, see `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+- [Animated story reels, step by step](docs/KAHANI-GUIDE.md)
+- [Edit your own footage](docs/EDIT-YOUR-FOOTAGE.md)
+- [YouTube Shorts channel playbook](docs/CHANNEL-PLAYBOOK.md), used for
+  [Doodle Story Tales](https://www.youtube.com/@DoodleStoryTalesOfficial)
+
+## Can I use it commercially?
+
+The studio's code is [MIT licensed](LICENSE). Remotion has its own licence: free for individuals and small teams,
+paid for larger companies ([remotion.dev/license](https://www.remotion.dev/license)). See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

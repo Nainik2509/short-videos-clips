@@ -1,5 +1,7 @@
 # Topic backlog
 
+> **2026-12-05:** channel lane and slots changed. The [channel rules in CLAUDE.md](../CLAUDE.md) win; anything below about other lanes, older slots or weekly rhythm is history.
+
 Status: ☐ idea · ✎ script written · ✔ sources checked · ▶ rendered · ⬆ uploaded.
 Add a topic only if you can name **2 reliable sources** (facts) or a **well-known retelling** (kahani).
 Details here are only a starting point: confirm every fact from sources before scripting. Do not copy another channel's topic list.

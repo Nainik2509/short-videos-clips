@@ -2,7 +2,7 @@
 
 **Series:** Strange but True (Facts) · **Part:** 3 · **Language:** english · **Style:** flat
 
-> Status: APPROVED by the user on 2026-11-16 (see channel/next-reels.md).
+> Status: APPROVED by the user on 2026-11-16.
 
 ## Sources and fact check
 1. National Geographic, "The dancing plague of 1518, Strasbourg", https://www.nationalgeographic.com/history/article/dancing-plague-of-1518-strasbourg-choreomania

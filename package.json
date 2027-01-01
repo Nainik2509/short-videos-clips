@@ -2,7 +2,8 @@
   "name": "animated-story-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "Vertical (1080x1920, 30fps) animated story studio built on Remotion.",
+  "license": "MIT",
+  "description": "Open-source studio for vertical animated Shorts and Reels (1080x1920, 30 fps) with Remotion, TypeScript and three.js: story scripts, voice-over timed captions, English and Hindi.",
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "new-story": "python3 tools/story/new_story.py",
@@ -33,7 +34,6 @@
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/three": "0.187.0",
-    "hyperframes": "^0.9.56",
     "typescript": "^5.6.0"
   }
 }

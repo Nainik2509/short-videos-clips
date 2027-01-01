@@ -2,7 +2,7 @@
 
 **Series:** अजीब सच (Facts) · **Part:** 2 · **Language:** hindi · **Style:** glowLine
 
-> Status: APPROVED by the user on 2026-11-16 (see channel/next-reels.md).
+> Status: APPROVED by the user on 2026-11-16.
 
 ## Sources and fact check
 1. NPR, "Lessons from sleeplessness: the 60th anniversary of Randy Gardner's world record" (2024-01-28), https://www.npr.org/2024/01/28/1227217274/sleep-deprivation-record

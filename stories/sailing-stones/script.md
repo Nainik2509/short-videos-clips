@@ -37,4 +37,4 @@ Everyday analogy for the visuals: a thin glass-like pane of ice sliding on a pud
 
 ## Plan
 - Now: 2D Hindi Short in this studio (`story.json`, style `flat`).
-- Later, separate project: a 3D-cartoon English version (see `.claude/skills/cartoon-3d-short`), after three.js and 3D assets are set up.
+- Later, separate project: a 3D-cartoon English version (`src/toon3d`), after three.js and 3D assets are set up.

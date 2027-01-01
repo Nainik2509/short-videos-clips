@@ -10,7 +10,7 @@ import {renderMedia, renderStill} from '@remotion/renderer';
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import {CHROMIUM, FRAME_TIMEOUT_MS, ROOT, bundleProject, die, pickComposition, run} from '../shared/lib.mjs';
+import {CHROMIUM, FRAME_TIMEOUT_MS, ROOT, bundleProject, die, masterFilter, pickComposition, run} from '../shared/lib.mjs';
 
 const args = process.argv.slice(2);
 const slug = args.find((a) => !a.startsWith('--'));
@@ -65,8 +65,6 @@ const seconds = composition.durationInFrames / composition.fps;
 
 // 2. sound: voice normalised, music about 8 dB under it and ducking when the voice speaks,
 //    then a measured gain to -14 LUFS with a limiter so peaks stay under -1 dB.
-const TARGET_LUFS = -14;
-const PEAK_LIMIT = 0.84; // -1.5 dBFS, leaves room for the AAC encoder
 let finalAudio = [];
 if (voice || music) {
   const input = [];
@@ -89,13 +87,8 @@ if (voice || music) {
   const mix = path.join(ROOT, `out/${slug}-mix.wav`);
   run('ffmpeg', ['-v', 'error', '-y', ...input, '-filter_complex', filters.join(';'), '-map', '[a]', '-t', seconds.toFixed(3), '-ar', '48000', mix]);
 
-  const measure = spawnSync('ffmpeg', ['-nostats', '-i', mix, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], {encoding: 'utf8'});
-  const block = measure.stderr.match(/\{[^{}]*\}/g)?.at(-1);
-  if (!block) die('could not measure loudness (see: ffmpeg -i out/<slug>-mix.wav -af loudnorm=print_format=json -f null -).');
-  const m = JSON.parse(block);
-  const gain = (TARGET_LUFS - Number(m.input_i)).toFixed(2);
   const wav = path.join(ROOT, `out/${slug}-mastered.wav`);
-  run('ffmpeg', ['-v', 'error', '-y', '-i', mix, '-af', `volume=${gain}dB,alimiter=limit=${PEAK_LIMIT}:level=disabled`, '-ar', '48000', wav]);
+  run('ffmpeg', ['-v', 'error', '-y', '-i', mix, '-af', masterFilter(mix), '-ar', '48000', wav]);
   fs.rmSync(mix);
   finalAudio = ['-i', wav];
 }
